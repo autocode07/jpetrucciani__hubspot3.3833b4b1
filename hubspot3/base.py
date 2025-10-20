@@ -152,10 +152,6 @@ class BaseClient:
         self.options["protocol"] = protocol
         self.options["api_base"] = parts[-1]
 
-    def _get_path(self, subpath):
-        """get the full api url for the given subpath on this client"""
-        return subpath
-
     def _prepare_request_auth(self, subpath, params, data, opts):
         if self.api_key:
             params["hapikey"] = params.get("hapikey") or self.api_key
@@ -255,10 +251,6 @@ class BaseClient:
             raise HubspotServerError(result, request)
 
         return result
-
-    def _execute_request(self, conn, request):
-        result = self._execute_request_raw(conn, request)
-        return result.body
 
     def _digest_result(self, data):
         if data:
