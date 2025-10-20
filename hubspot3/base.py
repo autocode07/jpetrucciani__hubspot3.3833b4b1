@@ -126,6 +126,7 @@ class BaseClient:
         self.__access_token = access_token
 
     @property
+    @property
     def refresh_token(self):
         if self.oauth2_token_getter:
             return (

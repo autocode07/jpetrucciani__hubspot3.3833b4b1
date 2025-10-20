@@ -52,9 +52,8 @@ class CRMAssociationsClient(BaseClient):
         self.log = get_log("hubspot3.crm_associations")
 
     def _get_path(self, subpath):
-        return "crm-associations/v{}/{}".format(
-            self.options.get("version") or ASSOCIATIONS_API_VERSION, subpath
-        )
+        """TODO: Implement this function"""
+        return f"crm-associations/v{ASSOCIATIONS_API_VERSION}/{subpath}"
 
     def get(self, object_id, definition: Definitions):
         """
